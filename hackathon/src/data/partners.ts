@@ -20,6 +20,8 @@ export const partners: Partner[] = [
     label: 'Partner' },
   { name: 'QCentroid', url: 'https://qcentroid.xyz', logo: 'logos/qcentroid.png', width: 617, height: 102,
     label: 'Partner', wide: true },
+  { name: 'Accenture', url: 'https://www.accenture.com/it-it', logo: 'logos/accenture.svg', width: 163, height: 43,
+    label: 'Partner', wide: true },
 ];
 
 /** Put the PDF in public/ and set the file name here to show the "Partnership kit" button. */
