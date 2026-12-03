@@ -645,3 +645,25 @@ html.doc-page { scroll-padding-top: calc(var(--nav-h) + 24px); scroll-behavior: 
 .logo-home:hover { opacity: .75; }
 a.logo-text { text-decoration: none; }
 a.logo-text:hover { color: #fff; }
+
+/* partners: 4 cards in the row (PoliTo, LINKS, QCentroid, Accenture); 2 x 2 on phones */
+.partner-row { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 999px) { .partner-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 999px) {
+  .partner-row .partner img, .partner-row .partner img.wide { height: 24px; }
+}
+@media (max-width: 999px) and (max-height: 600px) {
+  .partner-row { gap: 6px; }
+  .partner-row .partner { padding: 8px 6px; gap: 6px; }
+  .tiers { gap: 6px; }
+  .become { padding: 12px; }
+}
+@media (max-width: 999px) {
+  /* balance: square-ish logos taller, wide wordmarks shorter */
+  .partner-row .partner img { width: auto; max-width: 85%; height: 32px; }
+  .partner-row .partner img.wide { height: 19px; }
+}
+@media (max-width: 999px) and (max-height: 600px) {
+  .partner-row .partner img { height: 26px; }
+  .partner-row .partner img.wide { height: 16px; }
+}
