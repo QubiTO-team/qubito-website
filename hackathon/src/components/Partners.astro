@@ -1,6 +1,6 @@
 ---
 import { type Lang, pick, asset } from '../i18n';
-import { mainPartner as m, partners, partnershipKit } from '../data/partners';
+import { mainPartners, partners, partnershipKit } from '../data/partners';
 import { CONTACT_EMAIL } from '../config';
 interface Props { lang: Lang; name: string }
 const { lang, name } = Astro.props;
@@ -15,11 +15,15 @@ const t = pick(lang);
   })}</p>
 
   <div class="tiers">
-    <a class="partner main" href={m.url} target="_blank" rel="noopener">
-      <span class="tier-label">{t(m.label)}</span>
-      <img src={asset(m.logo)} alt={m.name} width={m.width} height={m.height}>
-      {m.description && <span class="partner-desc">{t(m.description)}</span>}
-    </a>
+    <div class="main-row">
+      {mainPartners.map(m => (
+        <a class="partner main" href={m.url} target="_blank" rel="noopener">
+          <span class="tier-label">{t(m.label)}</span>
+          <img class={m.wide ? 'wide' : undefined} src={asset(m.logo)} alt={m.name} width={m.width} height={m.height}>
+          {m.description && <span class="partner-desc">{t(m.description)}</span>}
+        </a>
+      ))}
+    </div>
     <div class="partner-row">
       {partners.map(p => (
         <a class="partner" href={p.url} target="_blank" rel="noopener">
