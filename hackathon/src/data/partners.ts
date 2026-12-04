@@ -7,11 +7,13 @@ export type Partner = {
   label: L10n; description?: L10n; wide?: boolean;
 };
 
-export const mainPartner: Partner = {
-  name: 'IQM Quantum Computers', url: 'https://meetiqm.com', logo: 'logos/iqm.png', width: 720, height: 255,
-  label: 'Partner', // shown big at the top; label kept equal to the others for now
-  description: { en: 'Quantum computers for research and industry', it: "Computer quantistici per la ricerca e l'industria" },
-};
+/** Shown big, side by side at the top. */
+export const mainPartners: Partner[] = [
+  { name: 'IQM Quantum Computers', url: 'https://meetiqm.com', logo: 'logos/iqm.png', width: 720, height: 255,
+    label: 'Partner' },
+  { name: 'Accenture', url: 'https://www.accenture.com/it-it', logo: 'logos/accenture.svg', width: 163, height: 43,
+    label: 'Partner', wide: true },
+];
 
 export const partners: Partner[] = [
   { name: 'Politecnico di Torino', url: 'https://www.polito.it', logo: 'logos/polito.png', width: 720, height: 316,
@@ -20,8 +22,8 @@ export const partners: Partner[] = [
     label: 'Partner' },
   { name: 'QCentroid', url: 'https://qcentroid.xyz', logo: 'logos/qcentroid.png', width: 617, height: 102,
     label: 'Partner', wide: true },
-  { name: 'Accenture', url: 'https://www.accenture.com/it-it', logo: 'logos/accenture.svg', width: 163, height: 43,
-    label: 'Partner', wide: true },
+  { name: 'INRIM', url: 'https://www.inrim.it', logo: 'logos/inrim.svg', width: 276, height: 92,
+    label: 'Partner' },
 ];
 
 /** Put the PDF in public/ and set the file name here to show the "Partnership kit" button. */

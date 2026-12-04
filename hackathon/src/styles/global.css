@@ -667,3 +667,22 @@ a.logo-text:hover { color: #fff; }
   .partner-row .partner img { height: 26px; }
   .partner-row .partner img.wide { height: 16px; }
 }
+
+/* partners: IQM and Accenture big side by side, the other four below */
+.main-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.main-row .partner.main { grid-template-columns: 1fr; align-content: start; row-gap: 14px; }
+.main-row .partner.main img { height: 72px; justify-self: start; }
+.main-row .partner.main img.wide { height: 52px; margin: 10px 0; }
+@media (max-width: 999px) {
+  .main-row { gap: 8px; }
+  .main-row .partner.main { padding: 12px 14px; row-gap: 8px; }
+  .main-row .partner.main img { height: 38px; }
+  .main-row .partner.main img.wide { height: 28px; margin: 5px 0; }
+  .main-row .partner-desc { display: none; }
+}
+@media (max-width: 999px) and (max-height: 600px) {
+  .main-row .partner.main img { height: 30px; }
+  .main-row .partner.main img.wide { height: 22px; margin: 4px 0; }
+}
+.main-row .partner.main { grid-template-rows: auto 1fr; }
+.main-row .partner.main:not(:has(.partner-desc)) img { align-self: center; margin: 0; }
