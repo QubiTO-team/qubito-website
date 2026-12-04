@@ -10,8 +10,7 @@ export type Partner = {
 /** Shown big, side by side at the top. */
 export const mainPartners: Partner[] = [
   { name: 'IQM Quantum Computers', url: 'https://meetiqm.com', logo: 'logos/iqm.png', width: 720, height: 255,
-    label: 'Partner',
-    description: { en: 'Quantum computers for research and industry', it: "Computer quantistici per la ricerca e l'industria" } },
+    label: 'Partner' },
   { name: 'Accenture', url: 'https://www.accenture.com/it-it', logo: 'logos/accenture.svg', width: 163, height: 43,
     label: 'Partner', wide: true },
 ];
