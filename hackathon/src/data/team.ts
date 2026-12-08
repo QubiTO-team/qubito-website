@@ -11,5 +11,6 @@ export const team: { name: string; role: L10n; photo?: string }[] = [
   { name: 'Rebecca Dogaru', role: { en: 'Secretary', it: 'Segreteria' }, photo: 'team/rebecca-dogaru.jpg' },
   { name: 'Ema Kola', role: { en: 'Treasurer', it: 'Tesoreria' }, photo: 'team/ema-kola.jpg' },
   { name: 'Tommaso Cambursano', role: { en: 'External relations', it: 'Relazioni esterne' }, photo: 'team/tommaso-cambursano.jpg' },
+  { name: 'Mattia Orza', role: { en: 'External relations', it: 'Relazioni esterne' }, photo: 'team/mattia-orza.jpg' },
   { name: 'Simone Boi', role: { en: 'Event planner', it: 'Organizzazione eventi' }, photo: 'team/simone-boi.jpg' },
 ];
