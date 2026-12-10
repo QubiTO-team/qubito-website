@@ -15,8 +15,8 @@ export const COUNTDOWN_TARGET = '2026-12-11T13:00:00+01:00';
  * The Google Form itself must also be closed at the deadline (Responses > Accepting responses).
  */
 export const APPLICATIONS = {
-  open: true,
-  // Reopened on 23 November 2026 without a date. To close again: set open to false, or set a deadline.
+  open: false,
+  // Closed on 10 December 2026. To reopen: set open to true (and a deadline, if there is one).
   deadline: null as string | null, // e.g. '2026-11-30T23:59:00+01:00', same as the Google Form
   resultsBy: null as string | null, // e.g. '2026-12-03'
 };
