@@ -154,11 +154,11 @@ discuss them with the team before changing them.
    `src/i18n/ui.ts`.
 3. **Nothing loaded from other websites.** No CDNs, Google Fonts, embeds or iframes: fonts and libraries are
    installed with npm and served from our own domain. It's faster, it respects the privacy of visitors, and it
-   keeps the security policy strict. The only exception, agreed with the team, is
-   [Simple Analytics](https://www.simpleanalytics.com): it uses no cookies and is explained on the Privacy page.
+   keeps the security policy strict. This includes visit
+   statistics: the site has none.
 4. **JavaScript only where it's needed.** three.js and GSAP load on the home page only. The other pages ship
-   almost no JavaScript: the background particles (`ParticleField.astro`, about 1.4 KB compressed), Simple
-   Analytics, on Join us while applications are open the application form, and the activity status
+   almost no JavaScript: the background particles (`ParticleField.astro`, about 1.4 KB compressed),
+   on Join us while applications are open the application form, and the activity status
    (`ActivityStatus.astro`, about 0.6 KB compressed) on Activities and on the pages of activities with a sign-up
    button. The home page loads it too, for the labels of its activity list.
 5. **Don't break existing addresses.** People and search engines link to the old pages. If you rename a page or
@@ -332,8 +332,8 @@ So to update the preview, commit and push to `staging`. The content editor saves
 start working (`git pull`), so you have the latest texts. Never reset or force-push `staging`: the other people of
 the team and the content editor use it too. Merging `main` into it is fine. Nothing runs when `main` changes.
 
-The preview is built with `PREVIEW=true`, which changes only two things: search engines are asked not to index
-the pages, and visit statistics are switched off. GitHub Pages isn't Apache, so `.htaccess` does nothing there:
+The preview is built with `PREVIEW=true`, which changes only one thing: search engines are asked not to index
+the pages. GitHub Pages isn't Apache, so `.htaccess` does nothing there:
 old addresses like `/tags/qiskit/` and the English "not found" page work only on the real server.
 
 ## Publishing the site

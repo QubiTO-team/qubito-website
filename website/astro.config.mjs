@@ -55,11 +55,6 @@ const LATIN_SUBSETS = [
   ['latin-ext', LATIN_EXT],
 ];
 
-// PREVIEW=true builds the preview of the staging branch: search engines are asked not to index it
-// (BaseLayout) and Simple Analytics is left out, so its visits are not counted.
-const preview = process.env.PREVIEW === 'true';
-const analyticsQueue = preview ? '' : ' https://queue.simpleanalyticscdn.com';
-
 export default defineConfig({
   site: 'https://qubito.polito.it',
   output: 'static',
@@ -117,28 +112,29 @@ export default defineConfig({
     },
   },
 
-  // Astro hashes the scripts and styles of each page; everything else comes only from our domain,
-  // except Simple Analytics (visit statistics, no cookies). The 3D scene reads the textures inside
+  // Astro hashes the scripts and styles of each page; everything else comes only from our domain.
+  // The 3D scene reads the textures inside
   // its models from blob: URLs (fetched, or as images on the browsers where three.js does not use
   // createImageBitmap). The Join us page adds the address of its form while applications are open.
   security: {
     csp: {
       directives: [
         "default-src 'self'",
-        `connect-src 'self' blob:${analyticsQueue}`,
-        `img-src 'self' blob:${analyticsQueue}`,
+        "connect-src 'self' blob:",
+        "img-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
       ],
       scriptDirective: {
-        resources: ["'self'", ...(preview ? [] : ['https://scripts.simpleanalyticscdn.com'])],
+        resources: ["'self'"],
       },
     },
   },
 
   env: {
     schema: {
+      // The preview of the staging branch: search engines are asked not to index it (BaseLayout).
       PREVIEW: envField.boolean({ context: 'server', access: 'public', default: false }),
     },
   },

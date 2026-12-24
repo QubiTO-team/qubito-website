@@ -9,7 +9,7 @@ on:
 
 jobs:
   # The new site (website/) with the hackathon site at /hackathon/, as a preview on
-  # https://qubito-team.github.io/. PREVIEW=true keeps it out of search engines and visit statistics.
+  # https://qubito-team.github.io/. PREVIEW=true keeps it out of search engines.
   staging-preview:
     if: github.ref_name == 'staging'
     runs-on: ubuntu-latest

@@ -124,11 +124,6 @@ const textFont = fontData['--font-space-grotesk'][0]?.src[0]?.url;
       <slot />
     </main>
     {!minimal && <Footer lang={lang} alternates={alternates} stage={footerStage} />}
-    {/* Visit statistics without cookies (Simple Analytics, explained on the Privacy page).
-        It records nothing on localhost and is left out of the staging preview. */}
-    {!PREVIEW && (
-      <script is:inline async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    )}
   </body>
 </html>
 
